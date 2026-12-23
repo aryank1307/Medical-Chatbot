@@ -20,9 +20,17 @@ Built by **Aryan Khatri** (`@aryan1307`) with **Streamlit**, **FastAPI**, **Lang
 ### Medical Assistant Chat UI
 ![Medical Assistant Chat UI](docs/screenshots/chatbot-ui.png)
 
-### System Overview & Evaluation
-![System Architecture](docs/screenshots/architecture.png)
+### Architecture
 
+```mermaid
+flowchart LR
+    U[Streamlit Chat UI] -->|REST API| B[FastAPI Backend]
+    B --> RAG[LangChain RAG Pipeline]
+    RAG --> V[(Vector Store / Specialty Namespaces)]
+    RAG --> LLM[LLM Reasoning]
+```
+
+### Evaluation
 ![Classification Confusion Matrix](docs/screenshots/confusion-matrix.png)
 
 ---
